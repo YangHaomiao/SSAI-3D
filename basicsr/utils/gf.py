@@ -7,7 +7,7 @@ import scipy.signal as signal
 def gk_simple(filter, std):
     # std = 4
     # filter = 31
-    gau_filter_ = signal.gaussian(filter,std)
+    gau_filter_ = signal.windows.gaussian(filter,std)
     gau_filter = np.zeros((filter,filter,filter))
     middle = int(gau_filter_.shape[0]/2)
     gau_filter[:,middle,middle] = gau_filter_

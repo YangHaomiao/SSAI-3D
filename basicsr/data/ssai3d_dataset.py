@@ -205,11 +205,12 @@ def generate_zs_dataset(input_pth):
         y = lq_s.shape[1]
         gt_s = gt_s[x-d:x+d, y-d:y+d]
         lq_s = lq_s[x-d:x+d, y-d:y+d]
-        gt_s = gt_s/gt_s.max()
+        if gt_s.max() != 0:
+            gt_s = gt_s/gt_s.max()
         gt_s = gt_s * 255
         gt_s = gt_s.astype(np.uint8)
-
-        lq_s = lq_s/lq_s.max()
+        if lq_s.max() != 0:
+            lq_s = lq_s/lq_s.max()
         lq_s = lq_s * 255
         lq_s = lq_s.astype(np.uint8)
         tifffile.imwrite(f'./demo_dataset/zs_lq/{file}', lq_s)

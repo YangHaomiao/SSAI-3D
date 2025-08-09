@@ -135,7 +135,8 @@ def imfrombytes(content, flag='color', float32=False, dtype = np.uint8):
     #     img = img / 255.
     # elif dtype == np.uint16:
     #     img = img / 65535.
-    img = img/img.max()
+    if img.max() != 0:
+        img = img/img.max()
     return img
 
 def padding(img_lq, img_gt, gt_size):
